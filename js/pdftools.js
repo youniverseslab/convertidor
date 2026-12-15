@@ -1,10 +1,9 @@
 // Herramientas de PDF con pdf-lib: unir, separar, comprimir y contraseñas.
-// pdf-lib se descarga del repositorio de GitHub (si está configurado en archivos.js) o, si no, de esta web.
-import { REMOTO, conRespaldo } from "../../archivos.js";
+// pdf-lib va incluido en este repositorio (vendor/pdf-lib.esm.min.js).
 import { openSecurity, makeSecurity, mapStrings, hexOf } from "./pdfcrypt.js";
 import { pdfToImages } from "./pdfread.js";
 import { pdfFromImages } from "./pdfwrite.js";
-const L = await conRespaldo((url) => import(url), REMOTO && REMOTO + "pdf-lib/pdf-lib.esm.min.js", new URL("../vendor/pdf-lib.esm.min.js", import.meta.url).href);
+const L = await import(new URL("../vendor/pdf-lib.esm.min.js", import.meta.url).href);
 
 const { PDFDocument, PDFParser, PDFRawStream, PDFName, PDFNumber, PDFArray, PDFDict, PDFRef, PDFHexString, PDFObjectStreamParser, PDFXRefStreamParser, decodePDFRawStream } = L;
 const N = (s) => PDFName.of(s);

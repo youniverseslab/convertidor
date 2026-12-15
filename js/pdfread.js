@@ -1,15 +1,12 @@
-// Lectura de PDF con pdf.js: desde el repositorio de GitHub (si está configurado en archivos.js) o desde esta web.
-import { REMOTO, conRespaldo } from "../../archivos.js";
-const LOCAL = new URL("../vendor/pdfjs/", import.meta.url).href;
-let VENDOR = LOCAL;
+// Lectura de PDF con pdf.js, que va incluido en este repositorio (vendor/pdfjs).
+const VENDOR = new URL("../vendor/pdfjs/", import.meta.url).href;
 let loading = null;
 
 export async function pdfjs() {
-  if (!loading) loading = conRespaldo((base) => import(base + "pdf.min.mjs").then((lib) => {
-    VENDOR = base;
-    lib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.mjs";
+  if (!loading) loading = import(VENDOR + "pdf.min.mjs").then((lib) => {
+    lib.GlobalWorkerOptions.workerSrc = VENDOR + "pdf.worker.min.mjs";
     return lib;
-  }), REMOTO && REMOTO + "pdfjs/", LOCAL).catch((e) => { loading = null; throw new Error("No se pudo cargar el lector de PDF (" + (e.message || e) + ")."); });
+  }).catch((e) => { loading = null; throw new Error("No se pudo cargar el lector de PDF (" + (e.message || e) + ")."); });
   return loading;
 }
 
@@ -18,7 +15,7 @@ export async function openPdf(file, password) {
   try {
     return await lib.getDocument({
       data: new Uint8Array(await file.arrayBuffer()), password,
-      standardFontDataUrl: VENDOR + "standard_fonts/", cMapUrl: LOCAL + "cmaps/", cMapPacked: true,
+      standardFontDataUrl: VENDOR + "standard_fonts/", cMapUrl: VENDOR + "cmaps/", cMapPacked: true,
       wasmUrl: VENDOR + "wasm/", iccUrl: VENDOR + "iccs/", isEvalSupported: false, enableScripting: false,
     }).promise;
   } catch (e) {

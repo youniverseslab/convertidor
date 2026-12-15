@@ -1,8 +1,11 @@
-# Comprueba en cada subida que el JavaScript no tenga errores de sintaxis y que los JSON se puedan leer.
+# Comprueba en cada subida que el JavaScript no tenga errores de sintaxis, que los JSON se puedan leer
+# y que la cabecera y el pie sigan iguales a los de la web del Lab.
 name: Comprobar
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # cada lunes, por si cambió la cabecera de la web del Lab
   pull_request:
   workflow_dispatch:
 permissions:
@@ -25,3 +28,5 @@ jobs:
             node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "JSON no válido: $f"; fallos=1; }
           done
           exit $fallos
+      - name: Cabecera y pie iguales a los de la web del Lab
+        run: node scripts/cabecera.mjs --check
