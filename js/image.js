@@ -11,13 +11,13 @@ export async function decodeImage(file) {
   finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
 }
 
-// HEIC/HEIF (fotos de iPhone): Safari las abre solo; en el resto se usa heic2any (jsDelivr) la primera vez.
+// HEIC/HEIF (fotos de iPhone): Safari las abre solo; en el resto se usa heic2any, que va incluido en este repositorio (vendor/heic2any.min.js).
 let heicLib = null;
 async function decodeHeic(file) {
   try { const img = new Image(); img.src = URL.createObjectURL(file); await img.decode(); return img; } catch {}
   if (!heicLib) heicLib = new Promise((res, rej) => {
-    const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
-    s.onload = () => res(window.heic2any); s.onerror = () => { heicLib = null; rej(new Error("Para abrir fotos HEIC hace falta conexión a internet la primera vez" + (window.claude ? " (dentro de claude.ai no está disponible: usa youniverseslab.github.io/convertidor)." : "."))); };
+    const s = document.createElement("script"); s.src = new URL("../vendor/heic2any.min.js", import.meta.url).href;
+    s.onload = () => res(window.heic2any); s.onerror = () => { heicLib = null; rej(new Error("No se pudo cargar el lector de fotos HEIC" + (window.claude ? " (dentro de claude.ai no está disponible: usa youniverseslab.github.io/convertidor)." : "."))); };
     document.head.append(s);
   });
   const heic2any = await heicLib;
