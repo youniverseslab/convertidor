@@ -12,3 +12,14 @@ Se publica en la ruta `/convertidor` de la web del Lab y usa archivos comunes de
 Sin dependencias ni instalación: HTML, CSS y JavaScript.
 
 **Librerías incluidas** (en `vendor/`, con sus licencias): pdf.js, pdf-lib y heic2any 0.0.4 (fotos HEIC de iPhone; antes venía de jsDelivr). Siguen viniendo de jsDelivr, solo cuando se usan, el motor ffmpeg (audio y vídeo, unos 30 MB) y Transformers.js (quitar fondo con IA, que además descarga su modelo).
+
+## Licencia
+
+El código de Convertidor es software libre: puedes usarlo, estudiarlo, modificarlo y compartirlo bajo los términos de la [GNU General Public License, versión 3 o posterior](LICENSE). Si distribuyes una versión modificada, también debe ser software libre bajo la misma licencia y con su código disponible.
+
+Copyright © 2026 YOUNIVERSES. El nombre, el logotipo y la marca YOUNIVERSES no forman parte de la licencia: no se pueden usar sin permiso (por ejemplo, para presentar como oficial una versión modificada).
+
+Lo de terceros conserva su propia licencia:
+
+- `vendor/`: pdf.js, pdf-lib y heic2any, cada una con su licencia en esa carpeta.
+- ffmpeg y Transformers.js se descargan de jsDelivr solo al usarlos, con sus propias licencias.
